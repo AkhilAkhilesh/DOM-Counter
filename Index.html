@@ -3,118 +3,118 @@
 <head>
     <title>Counter</title>
     <style>
-          body {
-        background-color: #000;
-        color: #fff;
-        font-family: Arial;
-        text-align: center;
-        margin-top: 100px;
+        body {
+      background-color: #000;
+      color: #fff;
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    .count-text {
+      margin-top: 20px;
+      font-size: 18px;
+      border-bottom: 2px solid #aaa;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .btn-container {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #decrementBtn {
+      background-color: #e0e0e0;
+    }
+
+    #incrementBtn {
+      background-color: #e0e0e0;
+    }
+
+    #clearBtn {
+      background-color: transparent;
+      color: white;
+      border: 1px solid white;
+      display: none;
+    }
+    .error {
+          color: red;
+          display: none;
       }
 
-      h1 {
-        font-size: 40px;
+    #clearBtn {
+          display: none;
       }
-
-      .count-text {
-        margin-top: 20px;
-        font-size: 18px;
-        border-bottom: 2px solid #aaa;
-        display: inline-block;
-        padding-bottom: 5px;
-      }
-
-      .error {
-        color: red;
-        margin-top: 10px;
-        display: none;
-      }
-
-      .btn-container {
-        margin-top: 30px;
-      }
-
-      button {
-        padding: 10px 20px;
-        margin: 5px;
-        border: none;
-        font-size: 16px;
-        cursor: pointer;
-      }
-
-      #decrementBtn {
-        background-color: #e0e0e0;
-      }
-
-      #incrementBtn {
-        background-color: #e0e0e0;
-      }
-
-      #clearBtn {
-        background-color: transparent;
-        color: white;
-        border: 1px solid white;
-        display: none;
-      }
-      .error {
-            color: red;
-            display: none;
-        }
-
-      #clearBtn {
-            display: none;
-        }
     </style>
 </head>
 
 <body>
 
-    <h1>Counter using HTML</h1>
-    <p>Your Current Count is : <span id="count">0</span></p>
+<h1>Counter using HTML</h1>
+<p>Your Current Count is : <span id="count">0</span></p>
 
-    <p id="errorMsg" class="error">Error: Cannot go below 0</p>
+<p id="errorMsg" class="error">Error: Cannot go below 0</p>
 
-    <button id="decrementBtn">Decrement</button>
-    <button id="incrementBtn">Increment</button>
-    <button id="clearBtn">Clear</button>
+<button id="decrementBtn">Decrement</button>
+<button id="incrementBtn">Increment</button>
+<button id="clearBtn">Clear</button>
 
-    <script>
-        let count = 0;
+<script>
+    let count = 0;
 
-        const countEl = document.getElementById("count");
-        const errorMsg = document.getElementById("errorMsg");
-        const clearBtn = document.getElementById("clearBtn");
-        document.getElementById("incrementBtn").onclick = function () {
-            count++;
+    const countEl = document.getElementById("count");
+    const errorMsg = document.getElementById("errorMsg");
+    const clearBtn = document.getElementById("clearBtn");
+    document.getElementById("incrementBtn").onclick = function () {
+        count++;
+        countEl.innerHTML = count;
+
+        errorMsg.style.display = "none";
+
+        if (count > 0) {
+            clearBtn.style.display = "inline-block";
+        }
+    };
+
+    document.getElementById("decrementBtn").onclick = function () {
+        if (count === 0) {
+            errorMsg.style.display = "block";
+        } else {
+            count--;
             countEl.innerHTML = count;
-
             errorMsg.style.display = "none";
 
-            if (count > 0) {
-                clearBtn.style.display = "inline-block";
-            }
-        };
-
-        document.getElementById("decrementBtn").onclick = function () {
             if (count === 0) {
-                errorMsg.style.display = "block";
-            } else {
-                count--;
-                countEl.innerHTML = count;
-                errorMsg.style.display = "none";
-
-                if (count === 0) {
-                    clearBtn.style.display = "none";
-                }
+                clearBtn.style.display = "none";
             }
-        };
+        }
+    };
 
-        clearBtn.onclick = function () {
-            count = 0;
-            countEl.innerHTML = count;
-            clearBtn.style.display = "none";
-            errorMsg.style.display = "none";
-        };
-    </script>
+    clearBtn.onclick = function () {
+        count = 0;
+        countEl.innerHTML = count;
+        clearBtn.style.display = "none";
+        errorMsg.style.display = "none";
+    };
+</script>
 
 </body>
 
